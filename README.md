@@ -11,7 +11,7 @@
 
 **The only AI platform that combines CAD Analysis + FEA + FMEA + Cost + Fatigue + Vibration + Weld in ONE system**
 
-[🚀 Live Demo](#) · [📖 API Docs](#) · [📧 Contact](mailto:neel@quantamech.ai)
+[📧 Contact](mailto:neel1976mondal@gmail.com)
 
 </div>
 
