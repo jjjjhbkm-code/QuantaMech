@@ -1,0 +1,12 @@
+﻿{
+  "volume": 225000,
+  "surface_area": 27000,
+  "length": 150,
+  "complexity": 2,
+  "hole_count": 3,
+  "thin_walls": 0,
+  "tolerance_grade": 1,
+  "quantity": 100,
+  "material_id": 0,
+  "process_id": 1
+}

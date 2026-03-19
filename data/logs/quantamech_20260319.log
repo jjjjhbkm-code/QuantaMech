@@ -1,0 +1,41 @@
+2026-03-19 07:09:40,943 | INFO     | fatigue | ✅ N_failure: R²=0.9341
+2026-03-19 07:09:41,705 | INFO     | fatigue | ✅ N_safe: R²=0.9346
+2026-03-19 07:09:42,520 | INFO     | fatigue | ✅ failure_prob_pct: R²=0.8776
+2026-03-19 07:09:42,555 | INFO     | fatigue | ✅ Fatigue models saved!
+2026-03-19 07:27:14,878 | INFO     | time_estimator | ✅ setup_time: R²=0.8299 MAPE=10.6%
+2026-03-19 07:27:15,419 | INFO     | time_estimator | ✅ roughing_time: R²=0.9807 MAPE=8.9%
+2026-03-19 07:27:15,940 | INFO     | time_estimator | ✅ finishing_time: R²=0.9661 MAPE=8.4%
+2026-03-19 07:27:16,391 | INFO     | time_estimator | ✅ drilling_time: R²=0.9775 MAPE=19217962532869.5%
+2026-03-19 07:27:16,811 | INFO     | time_estimator | ✅ inspection_time: R²=0.8582 MAPE=10.7%
+2026-03-19 07:27:17,257 | INFO     | time_estimator | ✅ total_per_piece: R²=0.9759 MAPE=6.2%
+2026-03-19 07:27:17,331 | INFO     | time_estimator | ✅ Time estimation models saved!
+2026-03-19 17:42:40,292 | INFO     | vibration | ✅ fn1_hz: R²=0.9978
+2026-03-19 17:42:41,159 | INFO     | vibration | ✅ fn2_hz: R²=0.9907
+2026-03-19 17:42:41,994 | INFO     | vibration | ✅ fn3_hz: R²=0.9901
+2026-03-19 17:42:42,790 | INFO     | vibration | ✅ fn4_hz: R²=0.9904
+2026-03-19 17:42:43,612 | INFO     | vibration | ✅ fn1_damped_hz: R²=0.9978
+2026-03-19 17:42:44,157 | INFO     | vibration | ✅ critical_rpm: R²=0.9985
+2026-03-19 17:42:44,740 | INFO     | vibration | ✅ DAF: R²=0.1694
+2026-03-19 17:42:44,805 | INFO     | vibration | ✅ Vibration models saved!
+2026-03-19 18:03:28,909 | INFO     | weld | ✅ weld_strength: R²=0.9973
+2026-03-19 18:03:30,137 | INFO     | weld | ✅ allowable_load: R²=0.9942
+2026-03-19 18:03:30,535 | INFO     | weld | ✅ safety_factor: R²=0.9781
+2026-03-19 18:03:30,907 | INFO     | weld | ✅ weld_stress: R²=0.9677
+2026-03-19 18:03:31,256 | INFO     | weld | ✅ haz_width: R²=0.9457
+2026-03-19 18:03:31,615 | INFO     | weld | ✅ failure_prob_pct: R²=0.8497
+2026-03-19 18:03:31,662 | INFO     | weld | ✅ Weld models saved!
+2026-03-19 18:33:06,760 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | test_box
+2026-03-19 18:33:06,769 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-19 18:33:06,964 | INFO     | pipeline | ✅ Step 1/5 done (0.2s): Shape: convex_solid | Grade: A
+2026-03-19 18:33:06,966 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-19 18:33:07,254 | INFO     | pipeline | ✅ Step 2/5 done (0.29s): Stress: 53.3131 MPa | SF: 5.9279
+2026-03-19 18:33:07,254 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-19 18:33:34,324 | INFO     | pipeline | ✅ Step 3/5 done (27.07s): T_max: 40.5°C (cached ⚡)
+2026-03-19 18:33:34,324 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-19 18:33:34,455 | INFO     | pipeline | ✅ Step 4/5 done (0.13s): Risk: 🟢 LOW | RPN: 36
+2026-03-19 18:33:34,456 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-19 18:33:35,642 | INFO     | pipeline | ✅ Step 5/5 done (1.19s): PDF ready for download
+2026-03-19 18:33:35,643 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 28.87s total
+2026-03-19 18:33:36,017 | INFO     | db_service | ✅ Analysis saved: 198b0ea3-5f1e-4f8f-8400-2529dd3c3042
+2026-03-19 18:33:36,021 | INFO     | db_service | ✅ PDF saved: test_box_20260319_183336.pdf (5.3KB)
+2026-03-19 18:33:36,055 | INFO     | db_service | ✅ Report record saved to DB

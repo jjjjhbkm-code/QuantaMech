@@ -1,0 +1,43 @@
+﻿{
+  "component_name": "Steel Bracket",
+  "cad_result": {
+    "bounding_box": {"length": 150, "width": 50, "height": 30},
+    "mesh_stats": {"vertex_count": 8, "face_count": 12, "is_watertight": true},
+    "mass_properties": {"mass_kg": 1.76, "volume_mm3": 225000},
+    "shape_classification": "cubic_block",
+    "detected_features": {"holes_detected": 2, "sharp_edges_detected": true},
+    "design_quality": {"grade": "B", "score": 80, "issues": ["Sharp edges detected"]}
+  },
+  "surrogate_result": {
+    "predictions": {
+      "max_stress": 187.4,
+      "deformation": 0.25,
+      "safety_factor": 1.33,
+      "nat_frequency": 45.2,
+      "safety_assessment": "Marginal",
+      "stress_assessment": "Approaching yield"
+    }
+  },
+  "fmea_result": {
+    "fmea_table": [
+      {
+        "failure_mode": "Fatigue Crack",
+        "cause": "Cyclic loading on sharp edges",
+        "effect": "Gradual crack propagation",
+        "severity": 8,
+        "occurrence": 7,
+        "detection": 5,
+        "rpn": 280,
+        "risk_level": "CRITICAL",
+        "recommendations": ["Add fillets R >= 2mm", "Apply surface treatment"]
+      }
+    ],
+    "summary": {
+      "highest_rpn": 280,
+      "overall_risk": "CRITICAL",
+      "critical_items": 1,
+      "total_failure_modes": 1
+    },
+    "overall_assessment": "CRITICAL RISK: Component requires immediate redesign"
+  }
+}

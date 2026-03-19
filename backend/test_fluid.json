@@ -1,0 +1,6 @@
+﻿{
+  "viscosity": 0.001,
+  "pressure_grad": -1.0,
+  "channel_height": 0.1,
+  "epochs": 3000
+}

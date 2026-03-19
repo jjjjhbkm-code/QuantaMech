@@ -1,0 +1,51 @@
+2026-03-18 11:36:38,124 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | test_box
+2026-03-18 11:36:38,139 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-18 11:36:38,518 | INFO     | pipeline | ✅ Step 1/5 done (0.38s): Shape: convex_solid | Grade: A
+2026-03-18 11:36:38,522 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-18 11:36:39,024 | INFO     | pipeline | ✅ Step 2/5 done (0.5s): Stress: 53.9219 MPa | SF: 5.8732
+2026-03-18 11:36:39,024 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-18 11:39:05,397 | INFO     | pipeline | ✅ Step 3/5 done (146.37s): T_max: 40.5°C
+2026-03-18 11:39:05,398 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-18 11:39:05,507 | INFO     | pipeline | ✅ Step 4/5 done (0.11s): Risk: 🟢 LOW | RPN: 36
+2026-03-18 11:39:05,508 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-18 11:39:06,106 | INFO     | pipeline | ✅ Step 5/5 done (0.6s): PDF ready for download
+2026-03-18 11:39:06,107 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 147.97s total
+2026-03-18 11:39:06,485 | INFO     | db_service | ✅ Analysis saved: e9c67195-0483-4d93-ab2a-07738b17cb70
+2026-03-18 11:39:06,489 | INFO     | db_service | ✅ PDF saved: test_box_20260318_113906.pdf (5.3KB)
+2026-03-18 11:39:06,512 | INFO     | db_service | ✅ Report record saved to DB
+2026-03-18 12:12:25,730 | INFO     | pipeline | 🚀 Pipeline started: connecting_rod.stl | connecting_rod
+2026-03-18 12:12:25,731 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-18 12:12:25,767 | INFO     | pipeline | ✅ Step 1/5 done (0.04s): Shape: convex_solid | Grade: A
+2026-03-18 12:12:25,768 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-18 12:12:25,896 | INFO     | pipeline | ✅ Step 2/5 done (0.13s): Stress: -8.6216 MPa | SF: 9.7387
+2026-03-18 12:12:25,897 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-18 12:12:32,393 | INFO     | pipeline | ✅ Step 3/5 done (6.5s): T_max: 40.5°C (cached ⚡)
+2026-03-18 12:12:32,393 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-18 12:12:32,622 | INFO     | pipeline | ✅ Step 4/5 done (0.23s): Risk: 🟢 LOW | RPN: 36
+2026-03-18 12:12:32,622 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-18 12:12:32,907 | INFO     | pipeline | ✅ Step 5/5 done (0.28s): PDF ready for download
+2026-03-18 12:12:32,907 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 7.18s total
+2026-03-18 12:12:33,073 | INFO     | db_service | ✅ Analysis saved: 0854ebdb-6acc-44ff-95bc-6cf2ad9f76f9
+2026-03-18 12:12:33,076 | INFO     | db_service | ✅ PDF saved: connecting_rod_20260318_121233.pdf (5.3KB)
+2026-03-18 12:12:33,090 | INFO     | db_service | ✅ Report record saved to DB
+2026-03-18 23:49:08,534 | INFO     | cost_estimator | ✅ Client data saved: 10 rows from cost_template.csv
+2026-03-18 23:49:17,006 | INFO     | cost_estimator | Training on client data: 10 rows
+2026-03-18 23:49:17,366 | INFO     | cost_estimator | ✅ material_cost: R²=0.1841 MAPE=171.1%
+2026-03-18 23:49:17,525 | INFO     | cost_estimator | ✅ machining_cost: R²=0.8583 MAPE=35.2%
+2026-03-18 23:49:17,632 | INFO     | cost_estimator | ✅ setup_cost: R²=0.6760 MAPE=72.3%
+2026-03-18 23:49:17,730 | INFO     | cost_estimator | ✅ total_per_piece: R²=0.9218 MAPE=21.0%
+2026-03-18 23:49:17,775 | INFO     | cost_estimator | ✅ Cost models saved!
+2026-03-18 23:50:34,063 | INFO     | cost_estimator | ✅ Client data saved: 100 rows from cost_template.csv
+2026-03-18 23:50:34,143 | INFO     | cost_estimator | Training on client data: 100 rows
+2026-03-18 23:50:34,287 | INFO     | cost_estimator | ✅ material_cost: R²=-0.6005 MAPE=247.3%
+2026-03-18 23:50:34,441 | INFO     | cost_estimator | ✅ machining_cost: R²=-0.1237 MAPE=104.0%
+2026-03-18 23:50:34,751 | INFO     | cost_estimator | ✅ setup_cost: R²=-0.5357 MAPE=86.7%
+2026-03-18 23:50:34,956 | INFO     | cost_estimator | ✅ total_per_piece: R²=-0.3219 MAPE=269.8%
+2026-03-18 23:50:34,984 | INFO     | cost_estimator | ✅ Cost models saved!
+2026-03-18 23:50:46,232 | INFO     | cost_estimator | ✅ Client data saved: 100 rows from cost_template.csv
+2026-03-18 23:50:53,565 | INFO     | cost_estimator | Training on client data: 100 rows
+2026-03-18 23:50:54,469 | INFO     | cost_estimator | ✅ material_cost: R²=-0.6005 MAPE=247.3%
+2026-03-18 23:50:54,664 | INFO     | cost_estimator | ✅ machining_cost: R²=-0.1237 MAPE=104.0%
+2026-03-18 23:50:55,019 | INFO     | cost_estimator | ✅ setup_cost: R²=-0.5357 MAPE=86.7%
+2026-03-18 23:50:55,217 | INFO     | cost_estimator | ✅ total_per_piece: R²=-0.3219 MAPE=269.8%
+2026-03-18 23:50:55,246 | INFO     | cost_estimator | ✅ Cost models saved!

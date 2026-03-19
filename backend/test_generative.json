@@ -1,0 +1,8 @@
+﻿{
+  "nelx": 60,
+  "nely": 30,
+  "volume_fraction": 0.4,
+  "penalty": 3.0,
+  "max_iterations": 50,
+  "load_case": "cantilever"
+}

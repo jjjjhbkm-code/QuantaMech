@@ -1,0 +1,13 @@
+﻿{
+  "max_stress": 220.0,
+  "safety_factor": 1.3,
+  "deformation": 3.5,
+  "is_hollow": 0,
+  "hole_count": 2,
+  "thin_walls": 1,
+  "sharp_edges": 1,
+  "temperature": 150.0,
+  "surface_area": 8000.0,
+  "mass": 2.5,
+  "shape_complexity": 2
+}

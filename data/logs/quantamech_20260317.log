@@ -1,0 +1,128 @@
+2026-03-17 18:52:59,544 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 18:54:06,694 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 18:59:12,644 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 18:59:12,645 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-17 18:59:12,659 | INFO     | pipeline | ✅ Step 1/5 done (0.01s): Shape: convex_solid | Grade: A
+2026-03-17 18:59:12,660 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-17 18:59:12,720 | INFO     | pipeline | ✅ Step 2/5 done (0.06s): Stress: 146.7053 MPa | SF: 4.5864
+2026-03-17 18:59:12,721 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-17 18:59:16,194 | INFO     | pipeline | ✅ Step 3/5 done (3.47s): T_max: 37.5°C (cached ⚡)
+2026-03-17 18:59:16,194 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-17 18:59:16,238 | INFO     | pipeline | ✅ Step 4/5 done (0.04s): Risk: 🟡 MEDIUM | RPN: 72
+2026-03-17 18:59:16,238 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-17 18:59:16,394 | INFO     | pipeline | ✅ Step 5/5 done (0.16s): PDF ready for download
+2026-03-17 18:59:16,395 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 3.75s total
+2026-03-17 22:52:24,685 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 22:52:24,694 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-17 22:52:24,747 | INFO     | pipeline | ✅ Step 1/5 done (0.05s): Shape: convex_solid | Grade: A
+2026-03-17 22:52:24,759 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-17 22:52:24,968 | INFO     | pipeline | ✅ Step 2/5 done (0.21s): Stress: 146.7053 MPa | SF: 4.5864
+2026-03-17 22:52:24,971 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-17 22:52:41,140 | INFO     | pipeline | ✅ Step 3/5 done (16.17s): T_max: 37.5°C (cached ⚡)
+2026-03-17 22:52:41,141 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-17 22:52:41,226 | INFO     | pipeline | ✅ Step 4/5 done (0.08s): Risk: 🟡 MEDIUM | RPN: 72
+2026-03-17 22:52:41,227 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-17 22:52:42,092 | INFO     | pipeline | ✅ Step 5/5 done (0.87s): PDF ready for download
+2026-03-17 22:52:42,093 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 17.4s total
+2026-03-17 22:52:42,197 | ERROR    | db_service | ❌ Failed to save analysis: (psycopg2.errors.UndefinedTable) relation "analyses" does not exist
+LINE 1: INSERT INTO analyses (id, component_name, filename, file_siz...
+                    ^
+
+[SQL: INSERT INTO analyses (id, component_name, filename, file_size_mb, applied_load, temperature, cad_result, surrogate_result, pinn_result, fmea_result, overall_risk, highest_rpn, safety_factor, max_stress, quality_grade, shape_type, steps_completed, total_time_sec, status, created_at, updated_at) VALUES (%(id)s::UUID, %(component_name)s, %(filename)s, %(file_size_mb)s, %(applied_load)s, %(temperature)s, %(cad_result)s::JSON, %(surrogate_result)s::JSON, %(pinn_result)s::JSON, %(fmea_result)s::JSON, %(overall_risk)s, %(highest_rpn)s, %(safety_factor)s, %(max_stress)s, %(quality_grade)s, %(shape_type)s, %(steps_completed)s, %(total_time_sec)s, %(status)s, %(created_at)s, %(updated_at)s)]
+[parameters: {'id': UUID('c4cab5e5-1e69-490a-b1f9-eb2f9e9179b9'), 'component_name': 'Steel Box', 'filename': 'test_box.stl', 'file_size_mb': None, 'applied_load': 5000.0, 'temperature': 25.0, 'cad_result': '{"filename": "test_box.stl", "file_format": "STL", "bounding_box": {"x_min": -25.0, "y_min": -15.0, "z_min": -10.0, "x_max": 25.0, "y_max": 15.0, "z_ ... (1241 characters truncated) ... u00d7 22.0 mm"}, "design_quality": {"score": 100, "grade": "A", "issues": [], "tips": [], "manufacturing_ready": true}, "analysis_status": "success"}', 'surrogate_result': '{"input_parameters": {"length": 50.0, "width": 30.0, "height": 20.0, "volume": 30000.0, "surface_area": 6200.0, "mass": 0.2355, "applied_load": 5000. ... (282 characters truncated) ... tress": "MPa", "deformation": "mm", "safety_factor": "dimensionless", "nat_frequency": "Hz"}, "model": "XGBoost Surrogate v1.0", "status": "success"}', 'pinn_result': '{"problem_type": "heat_conduction_2d", "equation": "\\u2207\\u00b2T = 0 (Laplace / Steady-state heat)", "domain": {"length": 0.1, "width": 0.1}, "bou ... (91854 characters truncated) ... g_epochs": 2000, "backend": "PyTorch", "solver": "DeepXDE PINN v1.0", "status": "success", "cached": true, "cached_at": "2026-03-17T13:17:36.946114"}', 'fmea_result': '{"component_features": {"max_stress": 146.7053, "safety_factor": 4.5864, "deformation": 0.5083, "is_hollow": 0, "hole_count": 0, "thin_walls": 0, "sh ... (866 characters truncated) ... nt": "\\u2705 MEDIUM RISK: Component is acceptable with minor improvements. Implement low-cost recommendations to reduce risk.", "status": "success"}', 'overall_risk': '🟡 MEDIUM', 'highest_rpn': 72, 'safety_factor': 4.5864, 'max_stress': 146.7053, 'quality_grade': 'A', 'shape_type': 'convex_solid', 'steps_completed': 5, 'total_time_sec': 17.4, 'status': 'success', 'created_at': datetime.datetime(2026, 3, 17, 17, 22, 42, 133969), 'updated_at': datetime.datetime(2026, 3, 17, 17, 22, 42, 133981)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:52:42,200 | INFO     | db_service | ✅ PDF saved: Steel Box_20260317_225242.pdf (5.3KB)
+2026-03-17 22:52:42,211 | ERROR    | db_service | ❌ Failed to save PDF: (psycopg2.errors.UndefinedTable) relation "reports" does not exist
+LINE 1: INSERT INTO reports (id, analysis_id, component_name, pdf_pa...
+                    ^
+
+[SQL: INSERT INTO reports (id, analysis_id, component_name, pdf_path, pdf_size_kb, created_at) VALUES (%(id)s::UUID, %(analysis_id)s::UUID, %(component_name)s, %(pdf_path)s, %(pdf_size_kb)s, %(created_at)s)]
+[parameters: {'id': UUID('283a3508-9adb-41f0-9fd9-21d3dd778ce6'), 'analysis_id': UUID('f9e3502d-2a36-43df-ac2a-1b49107e2d15'), 'component_name': 'Steel Box', 'pdf_path': 'C:\\Users\\ASUS\\Desktop\\Project 3\\QuantaMech\\data\\reports\\Steel Box_20260317_225242.pdf', 'pdf_size_kb': 5.3, 'created_at': datetime.datetime(2026, 3, 17, 17, 22, 42, 205141)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:53:09,457 | ERROR    | db_service | ❌ Failed to get history: (psycopg2.errors.UndefinedTable) relation "analyses" does not exist
+LINE 2: FROM analyses ORDER BY analyses.created_at DESC 
+             ^
+
+[SQL: SELECT analyses.id AS analyses_id, analyses.component_name AS analyses_component_name, analyses.filename AS analyses_filename, analyses.file_size_mb AS analyses_file_size_mb, analyses.applied_load AS analyses_applied_load, analyses.temperature AS analyses_temperature, analyses.cad_result AS analyses_cad_result, analyses.surrogate_result AS analyses_surrogate_result, analyses.pinn_result AS analyses_pinn_result, analyses.fmea_result AS analyses_fmea_result, analyses.overall_risk AS analyses_overall_risk, analyses.highest_rpn AS analyses_highest_rpn, analyses.safety_factor AS analyses_safety_factor, analyses.max_stress AS analyses_max_stress, analyses.quality_grade AS analyses_quality_grade, analyses.shape_type AS analyses_shape_type, analyses.steps_completed AS analyses_steps_completed, analyses.total_time_sec AS analyses_total_time_sec, analyses.status AS analyses_status, analyses.created_at AS analyses_created_at, analyses.updated_at AS analyses_updated_at 
+FROM analyses ORDER BY analyses.created_at DESC 
+ LIMIT %(param_1)s]
+[parameters: {'param_1': 10}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:54:26,997 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 22:54:26,999 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-17 22:54:27,024 | INFO     | pipeline | ✅ Step 1/5 done (0.03s): Shape: convex_solid | Grade: A
+2026-03-17 22:54:27,025 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-17 22:54:27,147 | INFO     | pipeline | ✅ Step 2/5 done (0.12s): Stress: 146.7053 MPa | SF: 4.5864
+2026-03-17 22:54:27,150 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-17 22:54:27,161 | INFO     | pipeline | ✅ Step 3/5 done (0.01s): T_max: 37.5°C (cached ⚡)
+2026-03-17 22:54:27,162 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-17 22:54:27,339 | INFO     | pipeline | ✅ Step 4/5 done (0.18s): Risk: 🟡 MEDIUM | RPN: 72
+2026-03-17 22:54:27,346 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-17 22:54:27,463 | INFO     | pipeline | ✅ Step 5/5 done (0.12s): PDF ready for download
+2026-03-17 22:54:27,470 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 0.47s total
+2026-03-17 22:54:27,671 | ERROR    | db_service | ❌ Failed to save analysis: (psycopg2.errors.UndefinedTable) relation "analyses" does not exist
+LINE 1: INSERT INTO analyses (id, component_name, filename, file_siz...
+                    ^
+
+[SQL: INSERT INTO analyses (id, component_name, filename, file_size_mb, applied_load, temperature, cad_result, surrogate_result, pinn_result, fmea_result, overall_risk, highest_rpn, safety_factor, max_stress, quality_grade, shape_type, steps_completed, total_time_sec, status, created_at, updated_at) VALUES (%(id)s::UUID, %(component_name)s, %(filename)s, %(file_size_mb)s, %(applied_load)s, %(temperature)s, %(cad_result)s::JSON, %(surrogate_result)s::JSON, %(pinn_result)s::JSON, %(fmea_result)s::JSON, %(overall_risk)s, %(highest_rpn)s, %(safety_factor)s, %(max_stress)s, %(quality_grade)s, %(shape_type)s, %(steps_completed)s, %(total_time_sec)s, %(status)s, %(created_at)s, %(updated_at)s)]
+[parameters: {'id': UUID('de80cb3c-65ff-4e0d-9153-49630f2e7fb3'), 'component_name': 'Steel Box', 'filename': 'test_box.stl', 'file_size_mb': None, 'applied_load': 5000.0, 'temperature': 25.0, 'cad_result': '{"filename": "test_box.stl", "file_format": "STL", "bounding_box": {"x_min": -25.0, "y_min": -15.0, "z_min": -10.0, "x_max": 25.0, "y_max": 15.0, "z_ ... (1241 characters truncated) ... u00d7 22.0 mm"}, "design_quality": {"score": 100, "grade": "A", "issues": [], "tips": [], "manufacturing_ready": true}, "analysis_status": "success"}', 'surrogate_result': '{"input_parameters": {"length": 50.0, "width": 30.0, "height": 20.0, "volume": 30000.0, "surface_area": 6200.0, "mass": 0.2355, "applied_load": 5000. ... (282 characters truncated) ... tress": "MPa", "deformation": "mm", "safety_factor": "dimensionless", "nat_frequency": "Hz"}, "model": "XGBoost Surrogate v1.0", "status": "success"}', 'pinn_result': '{"problem_type": "heat_conduction_2d", "equation": "\\u2207\\u00b2T = 0 (Laplace / Steady-state heat)", "domain": {"length": 0.1, "width": 0.1}, "bou ... (91854 characters truncated) ... g_epochs": 2000, "backend": "PyTorch", "solver": "DeepXDE PINN v1.0", "status": "success", "cached": true, "cached_at": "2026-03-17T13:17:36.946114"}', 'fmea_result': '{"component_features": {"max_stress": 146.7053, "safety_factor": 4.5864, "deformation": 0.5083, "is_hollow": 0, "hole_count": 0, "thin_walls": 0, "sh ... (866 characters truncated) ... nt": "\\u2705 MEDIUM RISK: Component is acceptable with minor improvements. Implement low-cost recommendations to reduce risk.", "status": "success"}', 'overall_risk': '🟡 MEDIUM', 'highest_rpn': 72, 'safety_factor': 4.5864, 'max_stress': 146.7053, 'quality_grade': 'A', 'shape_type': 'convex_solid', 'steps_completed': 5, 'total_time_sec': 0.47, 'status': 'success', 'created_at': datetime.datetime(2026, 3, 17, 17, 24, 27, 535197), 'updated_at': datetime.datetime(2026, 3, 17, 17, 24, 27, 535205)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:54:27,682 | INFO     | db_service | ✅ PDF saved: Steel Box_20260317_225427.pdf (5.3KB)
+2026-03-17 22:54:27,721 | ERROR    | db_service | ❌ Failed to save PDF: (psycopg2.errors.UndefinedTable) relation "reports" does not exist
+LINE 1: INSERT INTO reports (id, analysis_id, component_name, pdf_pa...
+                    ^
+
+[SQL: INSERT INTO reports (id, analysis_id, component_name, pdf_path, pdf_size_kb, created_at) VALUES (%(id)s::UUID, %(analysis_id)s::UUID, %(component_name)s, %(pdf_path)s, %(pdf_size_kb)s, %(created_at)s)]
+[parameters: {'id': UUID('c3326f9e-6d42-4e08-8b57-28430d9232b2'), 'analysis_id': UUID('a6b00b43-abe8-47ab-9d87-c999c64a1cca'), 'component_name': 'Steel Box', 'pdf_path': 'C:\\Users\\ASUS\\Desktop\\Project 3\\QuantaMech\\data\\reports\\Steel Box_20260317_225427.pdf', 'pdf_size_kb': 5.3, 'created_at': datetime.datetime(2026, 3, 17, 17, 24, 27, 718053)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:54:41,101 | ERROR    | db_service | ❌ Failed to get history: (psycopg2.errors.UndefinedTable) relation "analyses" does not exist
+LINE 2: FROM analyses ORDER BY analyses.created_at DESC 
+             ^
+
+[SQL: SELECT analyses.id AS analyses_id, analyses.component_name AS analyses_component_name, analyses.filename AS analyses_filename, analyses.file_size_mb AS analyses_file_size_mb, analyses.applied_load AS analyses_applied_load, analyses.temperature AS analyses_temperature, analyses.cad_result AS analyses_cad_result, analyses.surrogate_result AS analyses_surrogate_result, analyses.pinn_result AS analyses_pinn_result, analyses.fmea_result AS analyses_fmea_result, analyses.overall_risk AS analyses_overall_risk, analyses.highest_rpn AS analyses_highest_rpn, analyses.safety_factor AS analyses_safety_factor, analyses.max_stress AS analyses_max_stress, analyses.quality_grade AS analyses_quality_grade, analyses.shape_type AS analyses_shape_type, analyses.steps_completed AS analyses_steps_completed, analyses.total_time_sec AS analyses_total_time_sec, analyses.status AS analyses_status, analyses.created_at AS analyses_created_at, analyses.updated_at AS analyses_updated_at 
+FROM analyses ORDER BY analyses.created_at DESC 
+ LIMIT %(param_1)s]
+[parameters: {'param_1': 10}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:55:39,026 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 22:55:39,027 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-17 22:55:39,038 | INFO     | pipeline | ✅ Step 1/5 done (0.01s): Shape: convex_solid | Grade: A
+2026-03-17 22:55:39,039 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-17 22:55:39,171 | INFO     | pipeline | ✅ Step 2/5 done (0.13s): Stress: 146.7053 MPa | SF: 4.5864
+2026-03-17 22:55:39,178 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-17 22:55:39,195 | INFO     | pipeline | ✅ Step 3/5 done (0.02s): T_max: 37.5°C (cached ⚡)
+2026-03-17 22:55:39,212 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-17 22:55:39,306 | INFO     | pipeline | ✅ Step 4/5 done (0.09s): Risk: 🟡 MEDIUM | RPN: 72
+2026-03-17 22:55:39,307 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-17 22:55:39,363 | INFO     | pipeline | ✅ Step 5/5 done (0.06s): PDF ready for download
+2026-03-17 22:55:39,364 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 0.34s total
+2026-03-17 22:55:39,439 | ERROR    | db_service | ❌ Failed to save analysis: (psycopg2.errors.UndefinedTable) relation "analyses" does not exist
+LINE 1: INSERT INTO analyses (id, component_name, filename, file_siz...
+                    ^
+
+[SQL: INSERT INTO analyses (id, component_name, filename, file_size_mb, applied_load, temperature, cad_result, surrogate_result, pinn_result, fmea_result, overall_risk, highest_rpn, safety_factor, max_stress, quality_grade, shape_type, steps_completed, total_time_sec, status, created_at, updated_at) VALUES (%(id)s::UUID, %(component_name)s, %(filename)s, %(file_size_mb)s, %(applied_load)s, %(temperature)s, %(cad_result)s::JSON, %(surrogate_result)s::JSON, %(pinn_result)s::JSON, %(fmea_result)s::JSON, %(overall_risk)s, %(highest_rpn)s, %(safety_factor)s, %(max_stress)s, %(quality_grade)s, %(shape_type)s, %(steps_completed)s, %(total_time_sec)s, %(status)s, %(created_at)s, %(updated_at)s)]
+[parameters: {'id': UUID('90320496-c92e-4954-aeb5-cce00f34395a'), 'component_name': 'Steel Box', 'filename': 'test_box.stl', 'file_size_mb': None, 'applied_load': 5000.0, 'temperature': 25.0, 'cad_result': '{"filename": "test_box.stl", "file_format": "STL", "bounding_box": {"x_min": -25.0, "y_min": -15.0, "z_min": -10.0, "x_max": 25.0, "y_max": 15.0, "z_ ... (1241 characters truncated) ... u00d7 22.0 mm"}, "design_quality": {"score": 100, "grade": "A", "issues": [], "tips": [], "manufacturing_ready": true}, "analysis_status": "success"}', 'surrogate_result': '{"input_parameters": {"length": 50.0, "width": 30.0, "height": 20.0, "volume": 30000.0, "surface_area": 6200.0, "mass": 0.2355, "applied_load": 5000. ... (282 characters truncated) ... tress": "MPa", "deformation": "mm", "safety_factor": "dimensionless", "nat_frequency": "Hz"}, "model": "XGBoost Surrogate v1.0", "status": "success"}', 'pinn_result': '{"problem_type": "heat_conduction_2d", "equation": "\\u2207\\u00b2T = 0 (Laplace / Steady-state heat)", "domain": {"length": 0.1, "width": 0.1}, "bou ... (91854 characters truncated) ... g_epochs": 2000, "backend": "PyTorch", "solver": "DeepXDE PINN v1.0", "status": "success", "cached": true, "cached_at": "2026-03-17T13:17:36.946114"}', 'fmea_result': '{"component_features": {"max_stress": 146.7053, "safety_factor": 4.5864, "deformation": 0.5083, "is_hollow": 0, "hole_count": 0, "thin_walls": 0, "sh ... (866 characters truncated) ... nt": "\\u2705 MEDIUM RISK: Component is acceptable with minor improvements. Implement low-cost recommendations to reduce risk.", "status": "success"}', 'overall_risk': '🟡 MEDIUM', 'highest_rpn': 72, 'safety_factor': 4.5864, 'max_stress': 146.7053, 'quality_grade': 'A', 'shape_type': 'convex_solid', 'steps_completed': 5, 'total_time_sec': 0.34, 'status': 'success', 'created_at': datetime.datetime(2026, 3, 17, 17, 25, 39, 368377), 'updated_at': datetime.datetime(2026, 3, 17, 17, 25, 39, 368384)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:55:39,445 | INFO     | db_service | ✅ PDF saved: Steel Box_20260317_225539.pdf (5.3KB)
+2026-03-17 22:55:39,454 | ERROR    | db_service | ❌ Failed to save PDF: (psycopg2.errors.UndefinedTable) relation "reports" does not exist
+LINE 1: INSERT INTO reports (id, analysis_id, component_name, pdf_pa...
+                    ^
+
+[SQL: INSERT INTO reports (id, analysis_id, component_name, pdf_path, pdf_size_kb, created_at) VALUES (%(id)s::UUID, %(analysis_id)s::UUID, %(component_name)s, %(pdf_path)s, %(pdf_size_kb)s, %(created_at)s)]
+[parameters: {'id': UUID('f1bbffbb-164f-4744-955d-2cc4f0354f35'), 'analysis_id': UUID('af19b301-6909-4d7d-b295-710ba7a4952e'), 'component_name': 'Steel Box', 'pdf_path': 'C:\\Users\\ASUS\\Desktop\\Project 3\\QuantaMech\\data\\reports\\Steel Box_20260317_225539.pdf', 'pdf_size_kb': 5.3, 'created_at': datetime.datetime(2026, 3, 17, 17, 25, 39, 449659)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-17 22:57:31,027 | INFO     | pipeline | 🚀 Pipeline started: test_box.stl | Steel Box
+2026-03-17 22:57:31,028 | INFO     | pipeline | ▶ Step 1/5: CAD Feature Recognition
+2026-03-17 22:57:31,039 | INFO     | pipeline | ✅ Step 1/5 done (0.01s): Shape: convex_solid | Grade: A
+2026-03-17 22:57:31,043 | INFO     | pipeline | ▶ Step 2/5: Surrogate Model (FEA Prediction)
+2026-03-17 22:57:31,126 | INFO     | pipeline | ✅ Step 2/5 done (0.08s): Stress: 146.7053 MPa | SF: 4.5864
+2026-03-17 22:57:31,126 | INFO     | pipeline | ▶ Step 3/5: PINN Physics Solver
+2026-03-17 22:57:38,828 | INFO     | pipeline | ✅ Step 3/5 done (7.7s): T_max: 37.5°C (cached ⚡)
+2026-03-17 22:57:38,829 | INFO     | pipeline | ▶ Step 4/5: FMEA Engine
+2026-03-17 22:57:38,906 | INFO     | pipeline | ✅ Step 4/5 done (0.08s): Risk: 🟡 MEDIUM | RPN: 72
+2026-03-17 22:57:38,906 | INFO     | pipeline | ▶ Step 5/5: PDF Report Generation
+2026-03-17 22:57:39,149 | INFO     | pipeline | ✅ Step 5/5 done (0.24s): PDF ready for download
+2026-03-17 22:57:39,149 | INFO     | pipeline | 🏁 Pipeline done: 5/5 steps | 8.12s total
+2026-03-17 22:57:39,340 | INFO     | db_service | ✅ Analysis saved: 1bf58337-9f8c-4e38-b9bd-df96ad62fc19
+2026-03-17 22:57:39,343 | INFO     | db_service | ✅ PDF saved: Steel Box_20260317_225739.pdf (5.3KB)
+2026-03-17 22:57:39,359 | INFO     | db_service | ✅ Report record saved to DB

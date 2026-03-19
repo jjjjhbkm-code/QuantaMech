@@ -1,0 +1,6 @@
+volume,surface_area,length,complexity,hole_count,thin_walls,tolerance_grade,quantity,material_id,process_id,material_cost,machining_cost,setup_cost,total_per_piece
+150000,34000,100,1,2,0,1,1,0,1,245,1840,650,3282
+225000,27000,150,2,3,0,1,100,0,1,380,2200,800,4100
+50000,15000,50,0,0,0,0,50,2,0,95,450,200,850
+800000,120000,300,3,5,1,2,10,1,2,1200,8500,2500,15000
+30000,8000,30,1,1,0,1,500,0,1,65,380,150,720

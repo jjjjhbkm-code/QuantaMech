@@ -1,0 +1,11 @@
+﻿{
+  "stress_max": 250,
+  "stress_min": 50,
+  "material_id": 0,
+  "surface_id": 2,
+  "size_id": 1,
+  "temperature": 25,
+  "kt": 2.0,
+  "reliability_id": 1,
+  "operating_rpm": 1500
+}

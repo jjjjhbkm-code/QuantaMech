@@ -1,0 +1,12 @@
+﻿{
+  "joint_type": 1,
+  "throat_thick": 8,
+  "weld_length": 150,
+  "material_id": 0,
+  "electrode_id": 1,
+  "loading_type": 0,
+  "applied_force": 75000,
+  "preheat_temp": 0,
+  "weld_passes": 2,
+  "weld_quality": 2
+}
